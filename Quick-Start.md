@@ -29,45 +29,79 @@ To enable each service, you need to edit `.env` and modify the `COMPOSE_FILE` va
 All environment configurations are within `./conf.d`. The following configs are listed
 
 ### panel.env
+```
+##
+# Pterodactyl Container Variables
+#
+# DO NOT OVERWRITE WITH PTERODACTYL ".env" CONFIGURATIONS!
+# This configuration may look like it has pterodactyl
+# variables, and it does, however this config also contains
+# variables to initialize/setup the containers. If you are migrating
+# or planning to use /data/pterodactyl.conf for all your variables,
+# remove anything after "panel variables" stated.
+##
 
-**Web Service Settings**
-- `SSL=false` - Enables SSL.
-- `SSL_CERT="/etc/certs/cert.pem"` - Location of SSL Certificate.
-- `SSL_CERT_KEY="/etc/certs/cert.key"` - Location of SSL Key.
+##
+# Container Variables
+##
 
-**Pterodactyl Application Settings**
-- `APP_URL=http://localhost/` - Application URL
-- `APP_ENV=production`
-- `APP_DEBUG=false` - Enables debugging within the web browser, you should not need to enable this.
-- `APP_TIMEZONE=America/New_York` - Timezone this panel is in.
-- `APP_ENVIRONMENT_ONLY=true` - Enable/Disables editing of certain settings within the panel.
+SSL=false
+SSL_CERT="/etc/certs/cert.pem"
+SSL_CERT_KEY="/etc/certs/cert.key"
 
-**Pterodactyl Database Settings**
-- `CACHE_DRIVER=redis`
-- `SESSION_DRIVER=redis`
-- `QUEUE_CONNECTION=redis`
-- `REDIS_HOST=redis`
-- `REDIS_PORT=6379`
-- `DB_HOST=mysql`
-- `DB_PORT=3306`
-- `DB_DATABASE=pterodactyl`
-- `DB_USERNAME=ptero`
-- `DB_PASSWORD=pterodbpass`
+##
+# Panel Variables
+# These variables can be used within pterodactyl.conf (.env when symlinked 
+# into the docker webroot). These variables are also set via pterodactyl:env
+# and pterodactyl:mail.
+##
+APP_URL=http://localhost/ 
+APP_ENV=production
+APP_DEBUG=false # DO NOT ENABLE!!! This toggles the ability to enable debug messages on errors.
+APP_TIMEZONE=America/New_York
+APP_ENVIRONMENT_ONLY=true
 
-**Pterodactyl Mail Settings**
-- `MAIL_DRIVER=smtp`
-- `MAIL_HOST=mailtrap.io`
-- `MAIL_PORT=2525`
-- `MAIL_USERNAME=`
-- `MAIL_PASSWORD=`
-- `MAIL_ENCRYPTION=tls`
-- `MAIL_FROM=no-reply@example.com`
+# Cache/Session Settings
+CACHE_DRIVER=redis
+SESSION_DRIVER=redis
+QUEUE_CONNECTION=redis
 
+# Redis Settings
+REDIS_HOST=redis
+REDIS_PORT=6379
+
+# MySQL Settings
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=pterodactyl
+DB_USERNAME=ptero
+DB_PASSWORD=pterodbpass
+
+# Mail Settings
+MAIL_DRIVER=mail
+MAIL_HOST=mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=
+MAIL_PASSWORD=
+MAIL_ENCRYPTION=tls
+MAIL_FROM=no-reply@example.com
+```
 ### mariadb.env
- - `MYSQL_ROOT_PASSWORD=apassword`
- - `MYSQL_DATABASE=pterodactyl`
- - `MYSQL_USER=ptero`
- - `MYSQL_PASSWORD=pterodbpass`
+```
+##
+# MySQL Settings
+#
+# These can be ignored if you are not using docker-compose.db.yml.
+# Please refer to https://hub.docker.com/_/mariadb for all database 
+# environment variables.
+##
+
+MYSQL_ROOT_PASSWORD=apassword
+MYSQL_DATABASE=pterodactyl
+MYSQL_USER=ptero
+MYSQL_PASSWORD=pterodbpass
+
+```
 
 ## Starting
 
