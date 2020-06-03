@@ -26,7 +26,7 @@ To enable each service, you need to edit `.env` and modify the `COMPOSE_FILE` va
 
 ## Configure Panel
 
-All environment configurations are within `./conf.d`. The following configs are listed
+Copy all contents of `manifest/config` to `conf.d`. This Directory houses all the runtime variables required for the panel and database to operate. The settings are listed below:
 
 ### panel.env
 ```
