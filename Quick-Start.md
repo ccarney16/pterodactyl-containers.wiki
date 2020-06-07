@@ -11,22 +11,37 @@ cd /srv/app;
 git clone https://github.com/ccarney16/pterodactyl-docker pterodactyl;
 ```
 
-## Enabling required compose files
+## Create the Project
 
-This project has split multiple services into different compose files as to suit the needs of certain workloads. Each compose file provides different services in regards to functionality, here are the following files:
+This project allows users to create a customized version of docker-compose. This allows for easier deployment while maintaining updates. `bin/create-project` is the script that initializes the project, generating the `docker-compose.yml`
+and copies default project values to `conf.d`.
 
-* `docker-compose.panel.yml` - web panel and worker services
-* `docker-compose.daemon.yml` - game node service
-* `docker-compose.db.yml` - database(mysql & redis) services for the web panel
-* `docker-compose.extra.yml` - extra services not required to run the panel
+`bin/create-project`
 
-To enable each service, you need to edit `.env` and modify the `COMPOSE_FILE` variable (ex. provided in `.env.example`). Each compose file enabled needs to be separated by a `:`.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--enable-panel` - Enables The Control Panel
 
-> If you are planning to modify any of the services, I recommend making a new compose file. For example, `docker-compose.panel.override.yml`.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--enable-db` - Enables the use of an in project database
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--enable-daemon` - Enables the game daemon.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--enable-letsencrypt` - Allows the use of Let's Encrypt Scripts
+
+>Optional Parameters:
+>
+> --db-address [ip:port] - Allows the database to be used outside the docker compose project
+>
+> --daemon-dir [directory] - Changes the daemon's directory (default. /var/lib/pterodactyl)
+> 
+> --daemon-docker-socket [path] - path for the daemon to talk to docker (default. /var/run/docker.sock)
+> 
+> --daemon-docker-path [directory] - root directory of docker (default. /var/lib/docker)
+>
+> --enable-build-options - Adds in build parameters within the project, allowing the building of containers
+
 
 ## Configure Panel
 
-Copy all contents of `manifest/config` to `conf.d`. This Directory houses all the runtime variables required for the panel and database to operate. The settings are listed below:
+Within `conf.d`, you can edit the following files listed below:
 
 ### panel.env
 ```
@@ -105,7 +120,7 @@ MYSQL_PASSWORD=pterodbpass
 
 ## Starting
 
-If you have enabled `docker-compose.db.yml`, it is recommended to start the database before the panel. This ensures the database has been generated before the initial configuration. Run the following command: `docker-compose up -d mysql redis`
+If you have enabled the database service, it is recommended to start the database before the panel. This ensures the database has been generated before the initial configuration. Run the following command: `docker-compose up -d mysql redis`
 
 For the first startup, just run this command: `docker-compose up -d panel`.
 When the control panel can be loaded into the web browser, start the pterodactyl workers: `docker-compose run -d cron worker`.
