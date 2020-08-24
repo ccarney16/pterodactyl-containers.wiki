@@ -18,13 +18,13 @@ and copies default project values to `conf.d`.
 
 `bin/create-project`
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--enable-panel` - Enables The Control Panel
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--panel` - Enables The Control Panel
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--enable-db` - Enables the use of an in project database
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--database` - Enables the use of an in project database
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--enable-daemon` - Enables the game daemon.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--daemon` - Enables the game daemon.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--enable-letsencrypt` - Allows the use of Let's Encrypt Scripts
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--letsencrypt` - Allows the use of Let's Encrypt Scripts
 
 >Optional Parameters:
 >
@@ -36,7 +36,7 @@ and copies default project values to `conf.d`.
 > 
 > --daemon-docker-path [directory] - root directory of docker (default. /var/lib/docker)
 >
-> --enable-build-options - Adds in build parameters within the project, allowing the building of containers
+> --build-opts - Adds in build parameters within the project, allowing the manual building of the project.
 
 
 ## Configure Panel
