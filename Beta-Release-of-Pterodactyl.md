@@ -1,1 +1,0 @@
-Hello! As all will know, the beta release for Pterodactyl dropped as of April 13th, 2020. As stated in the README. I will not support/release this version of pterodactyl in the container on a regular basis until the software gets a proper release. All support for this version will be ignored entirely until release.
