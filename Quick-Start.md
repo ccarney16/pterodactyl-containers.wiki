@@ -127,4 +127,4 @@ When the control panel can be loaded into the web browser, start the pterodactyl
 
 To Create a user for pterodactyl, you can issue this command: `docker-compose exec panel php artisan p:user:make`
 
-To Setup the daemon, make the daemon configuration within the web panel, copy the configuration to `/var/lib/pterodactyl/config.yml`. Startup the daemon by using this: `docker-compose up -d daemon`
+To Setup the daemon, make the daemon configuration within the web panel, copy the configuration to `conf.d/daemon/config.yml`. Startup the daemon by using this: `docker-compose up -d daemon`
