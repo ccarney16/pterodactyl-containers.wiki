@@ -1,5 +1,5 @@
 Let's Encrypt has been included in this project for secure connections and management. 
-To enable certbot, you must create or recreate your project using `bin/create-project`.
+To enable certbot, you must create or recreate your project using `bin/deploy`.
 
 >Please do note that you need to add other service params or your project will be empty!
 
