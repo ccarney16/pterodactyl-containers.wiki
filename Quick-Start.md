@@ -13,10 +13,10 @@ git clone https://github.com/ccarney16/pterodactyl-docker pterodactyl;
 
 ## Create the Project
 
-This project allows users to create a customized version of docker-compose. This allows for easier deployment while maintaining updates. `bin/create-project` is the script that initializes the project, generating the `docker-compose.yml`
+This project allows users to create a customized version of docker-compose. This allows for easier deployment while maintaining updates. `bin/deploy` is the script that initializes the project, generating the `docker-compose.yml`
 and copies default project values to `conf.d`.
 
-`bin/create-project`
+`bin/deploy`
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--panel` - Enables The Control Panel
 
@@ -36,7 +36,7 @@ and copies default project values to `conf.d`.
 > 
 > --daemon-docker-path [directory] - root directory of docker (default. /var/lib/docker)
 >
-> --build-opts - Adds in build parameters within the project, allowing the manual building of the project.
+> --build - Adds in build parameters within the project, allowing the manual building of the project.
 
 
 ## Configure Panel
