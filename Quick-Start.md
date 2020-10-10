@@ -1,5 +1,3 @@
->THIS IS A DRAFT!!! If this looks incomplete, it is! If you have any questions in the wording, feel free to put up and issue. If anyone is able to assist in writing docs, feel free to message me in Pterodactyl Support, my discord name is Zyphys#2739.
-
 > **WARNING!** Before you start, it is recommended that you have a good understanding of Pterodactyl and Docker. This quick start will be going through with using docker-compose.
 
 ## Downloading Project from Git
