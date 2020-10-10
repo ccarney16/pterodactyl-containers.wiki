@@ -118,7 +118,7 @@ MYSQL_PASSWORD=pterodbpass
 
 ## Starting
 
-If you have enabled the database service, it is recommended to start the database before the panel. This ensures the database has been generated before the initial configuration. Run the following command: `docker-compose up -d mysql redis`
+If you have enabled the database service, it is recommended to start the database before the panel. This ensures the database has been generated before the initial configuration. Run the following command: `docker-compose up -d mysql cache`
 
 For the first startup, just run this command: `docker-compose up -d panel`.
 When the control panel can be loaded into the web browser, start the pterodactyl workers: `docker-compose up -d cron worker`.
