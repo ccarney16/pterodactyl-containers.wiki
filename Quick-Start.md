@@ -120,6 +120,8 @@ MYSQL_PASSWORD=pterodbpass
 
 For the first startup, just run this command: `docker-compose up -d`.
 
+> This command may take some time as it checks to make sure the panel is healthy before starting the workers. You will be warned if the container failed to properly startup
+
 To create a user for pterodactyl, you can issue this command: `docker-compose exec panel php artisan p:user:make`
 
 To setup the daemon, make the daemon configuration within the web panel, copy the configuration to `conf.d/daemon/config.yml`. The daemon container should be able to detect the configuration and start wings.
