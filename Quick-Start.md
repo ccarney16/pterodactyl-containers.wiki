@@ -118,11 +118,8 @@ MYSQL_PASSWORD=pterodbpass
 
 ## Starting
 
-If you have enabled the database service, it is recommended to start the database before the panel. This ensures the database has been generated before the initial configuration. Run the following command: `docker-compose up -d mysql cache`
+For the first startup, just run this command: `docker-compose up -d`.
 
-For the first startup, just run this command: `docker-compose up -d panel`.
-When the control panel can be loaded into the web browser, start the pterodactyl workers: `docker-compose up -d cron worker`.
+To create a user for pterodactyl, you can issue this command: `docker-compose exec panel php artisan p:user:make`
 
-To Create a user for pterodactyl, you can issue this command: `docker-compose exec panel php artisan p:user:make`
-
-To Setup the daemon, make the daemon configuration within the web panel, copy the configuration to `conf.d/daemon/config.yml`. Startup the daemon by using this: `docker-compose up -d daemon`
+To setup the daemon, make the daemon configuration within the web panel, copy the configuration to `conf.d/daemon/config.yml`. The daemon container should be able to detect the configuration and start wings.
