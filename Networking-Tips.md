@@ -8,7 +8,7 @@ It should be no surprise that the daemon creates its own network, and sometimes 
 
 ### Add interface/source to trusted
 
-FirewallD is the firewalling daemon for the RedHat Family of distributions. It's default profile is "public", which drops most packets when received with the exception of SSH and cockpit (if installed by default). This is intended to prevent installing/configuring services that may open ports on the system unintentionally. When it comes containers, this profile may block traffic from reaching opened ports, even if the outside world can see it. 
+FirewallD is the firewalling daemon for the RedHat Family of distributions. It's default profile is "public", which drops most packets when received with the exception of SSH and cockpit (if installed by default). This is intended to prevent installing/configuring services that may open ports on the system unintentionally. When it comes to containers, this profile may block container traffic from reaching opened ports, even if the outside world can see it. 
 
 One of the ways to prevent this from occurring is to either add the _bridge interface_ **or** _bridge ip address_ to another profile, such as trusted. 
 
