@@ -19,7 +19,7 @@ This project has shifted directories to new locations, please make sure that all
 
 `./db` -> `./data/db`
 
-`./letsencrypt` -> `./conf.d/letsencrypt` _Do not worry if this does not exist if you never used Let's Encrypt_
+`./letsencrypt` -> `./conf.d/letsencrypt` - _This does not exist if the certbot service was never used_
 
 ## Move environment configuration
 
