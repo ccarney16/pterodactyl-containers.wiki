@@ -1,7 +1,7 @@
 Let's Encrypt has been included in this project for secure connections and management. 
 By default, certbot is enabled by `bin/deploy`, if you did a custom install, you must include the `--letsencrypt` parameter.
 
-Once certbot has been enabled in your project, you can run certbot using docker-compose. For example, `docker-compose run --rm certbot certonly -d <domain>`. Plugin Authentication is not needed and taken care of during project creation. **You do not need to specify webroot/standalone when getting a certificate.** Once your certificates have been generated, all you need to do now is configure the panel/daemon. Here are the steps for the following services:
+Once certbot has been enabled in your project, you can run certbot using docker-compose. For example, `docker-compose run --rm --service-ports certbot certonly -d <domain>`. Plugin Authentication is not needed and taken care of during project creation. **You do not need to specify webroot/standalone when getting a certificate.** Once your certificates have been generated, all you need to do now is configure the panel/daemon. Here are the steps for the following services:
 
 ### Panel
 Find conf.d/panel.env and edit the following variables:
