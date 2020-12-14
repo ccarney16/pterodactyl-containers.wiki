@@ -27,8 +27,10 @@ This project has shifted directories to new locations, please make sure that all
 
 All lines starting with `MYSQL_*` should be copied over to `conf.d/mariadb.env`, the rest go into `conf.d/panel.env`
 
-## Purge daemon config
+## Purge daemon config and panel Cache
 
-The new wings daemon does not use the old config directory and can be safely removed. 
+The new wings daemon does not use the old config directory and can be safely removed. The new config directory is in `conf.d/daemon`.
+
+It is recommended to purge the panel cache manually as to prevent deployment problems, you can safely remove the `./data/panel/cache` directory.
 
 With those changes all set, you can head over to the Quick start guide and follow that. When deploying the project, make sure that args are passed to retain the current server directory.
