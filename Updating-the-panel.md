@@ -10,7 +10,7 @@ Stop the panel, worker and cron containers and run `docker-compose up -d panel`
 > docker-compose exec panel php artisan view:clear\
 > docker-compose exec panel php artisan config:clear
 
-> **Database Updates**\
+> **Database Updates - This is now considered optional as restarting the panel now handles migrations and seeding upon startup.**\
 > You'll also need to update your database schema for the newest version of Pterodactyl. Running the two commands below will update the schema and ensure the default eggs we ship are up to date (and add any new ones we might have). Just remember, never edit core eggs we ship! They will be overwritten by this update process.\
 > \
 > docker-compose exec php artisan migrate --force\
