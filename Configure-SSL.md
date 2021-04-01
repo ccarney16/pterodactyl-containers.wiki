@@ -10,12 +10,16 @@ Find conf.d/panel.env and edit the following variables:
 ```
 SSL_CERT="/etc/certs/cert.pem"
 SSL_CERT_KEY="/etc/certs/cert.key"
+
+APP_URL=http://<domain>/ 
 ```
 
 **new**
 ```
 SSL_CERT="/etc/letsencrypt/live/<domain>/fullchain.pem"
 SSL_CERT_KEY="/etc/letsencrypt/live/<domain>/privkey.pem"
+
+APP_URL=https://<domain>/ 
 ```
 
 Go to the project root and rebuild your panel container using `docker-compose up -d panel cron worker`
