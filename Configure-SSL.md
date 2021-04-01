@@ -8,14 +8,12 @@ Find conf.d/panel.env and edit the following variables:
 
 **Original**
 ```
-SSL=false 
 SSL_CERT="/etc/certs/cert.pem"
 SSL_CERT_KEY="/etc/certs/cert.key"
 ```
 
 **new**
 ```
-SSL=true
 SSL_CERT="/etc/letsencrypt/live/<domain>/fullchain.pem"
 SSL_CERT_KEY="/etc/letsencrypt/live/<domain>/privkey.pem"
 ```
