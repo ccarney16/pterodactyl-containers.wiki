@@ -9,7 +9,7 @@ For specific versions, follow the links provided before:
 | [QuickStart](https://github.com/ccarney16/pterodactyl-containers/wiki/Quick-Start)
 | [Configure SSL](https://github.com/ccarney16/pterodactyl-containers/wiki/Configure-SSL)
 
-## v0.7.x
+## v0.7.x [Outdated]
 
 > Warning: v0.7.x and before is deprecated, there will be no support from this version!
 
