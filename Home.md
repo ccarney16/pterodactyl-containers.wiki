@@ -15,3 +15,9 @@ For specific versions, follow the links provided before:
 
 [Git Repo](https://github.com/ccarney16/pterodactyl-containers/tree/v0.7)
 | [Installation Guide](https://github.com/ccarney16/pterodactyl-containers/blob/v0.7/INSTALL.md)
+
+## Advanced Configuration
+
+> This Section is for users who understand how docker operates and wants more configuration options.
+
+TODO
