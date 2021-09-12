@@ -58,7 +58,6 @@ Within `conf.d`, you can edit the following files listed below:
 # Container Variables
 ##
 
-SSL=false
 SSL_CERT="/etc/certs/cert.pem"
 SSL_CERT_KEY="/etc/certs/cert.key"
 
