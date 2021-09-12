@@ -8,6 +8,7 @@ For specific versions, follow the links provided before:
 [Git Repo](https://github.com/ccarney16/pterodactyl-containers)
 | [QuickStart](https://github.com/ccarney16/pterodactyl-containers/wiki/Quick-Start)
 | [Configure SSL](https://github.com/ccarney16/pterodactyl-containers/wiki/Configure-SSL)
+| [Unraid](https://github.com/ccarney16/pterodactyl-containers/wiki/Unraid-(Unofficial))
 
 ## v0.7.x [Outdated]
 
@@ -16,8 +17,3 @@ For specific versions, follow the links provided before:
 [Git Repo](https://github.com/ccarney16/pterodactyl-containers/tree/v0.7)
 | [Installation Guide](https://github.com/ccarney16/pterodactyl-containers/blob/v0.7/INSTALL.md)
 
-## Advanced Configuration
-
-> This Section is for users who understand how docker operates and wants more configuration options.
-
-TODO
