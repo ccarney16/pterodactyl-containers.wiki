@@ -22,17 +22,13 @@ and copies default project values to `conf.d`.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--daemon` - Enables the game daemon.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--letsencrypt` - Allows the use of Let's Encrypt Scripts
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--certbot` - Allows the use of Let's Encrypt Scripts
 
 >Optional Parameters:
->
-> --db-address [ip:port] - Allows the database to be used outside the docker compose project
 >
 > --daemon-dir [directory] - Changes the daemon's directory (default. /var/lib/pterodactyl)
 > 
 > --daemon-docker-socket [path] - path for the daemon to talk to docker (default. /var/run/docker.sock)
-> 
-> --daemon-docker-path [directory] - root directory of docker (default. /var/lib/docker)
 >
 > --build - Adds in build parameters within the project, allowing the manual building of the project.
 
@@ -121,6 +117,6 @@ For the first startup, just run this command: `docker-compose up -d`.
 
 > This command may take some time as it checks to make sure the panel is healthy before starting the workers. You will be warned if the container failed to properly startup
 
-To create a user for pterodactyl, you can issue this command: `docker-compose exec panel php artisan p:user:make`
+To create a user for pterodactyl, you can issue this command: `bin/artisan p:user:make`
 
 To setup the daemon, make the daemon configuration within the web panel, copy the configuration to `conf.d/daemon/config.yml`. The daemon container should be able to detect the configuration and start wings.
