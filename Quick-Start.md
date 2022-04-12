@@ -18,8 +18,6 @@ and copies default project values to `conf.d`.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--panel` - Enables The Control Panel
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--database` - Enables the use of an in project database
-
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--daemon` - Enables the game daemon.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--certbot` - Allows the use of Let's Encrypt Scripts
@@ -29,6 +27,8 @@ and copies default project values to `conf.d`.
 > --daemon-dir [directory] - Changes the daemon's directory (default. /var/lib/pterodactyl)
 > 
 > --daemon-docker-socket [path] - path for the daemon to talk to docker (default. /var/run/docker.sock)
+>
+> --no-panel-db - Do not deploy with provided database services.
 >
 > --build - Adds in build parameters within the project, allowing the manual building of the project.
 
