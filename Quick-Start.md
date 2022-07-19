@@ -1,5 +1,11 @@
 > **WARNING!** Before you start, it is recommended that you have a good understanding of Pterodactyl and Docker. This quick start will be going through with using docker-compose.
 
+## Requirements
+
+This project will require the following commands/packages to work correctly:
+* docker-compose - Can come from Ubuntu/Debian repos, or Docker CE repos if using EL based distros.
+* yq - needs to be downloaded from [mikefarah/yq](https://github.com/mikefarah/yq/releases/) github repo.
+
 ## Downloading Project from Git
 
 While git is not required to download, it does make it easier to download and stay up to date.
