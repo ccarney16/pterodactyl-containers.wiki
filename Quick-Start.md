@@ -4,7 +4,6 @@
 
 This project will require the following commands/packages to work correctly:
 * docker-compose - Can come from Ubuntu/Debian repos, or Docker CE repos if using EL based distros.
-* yq - needs to be downloaded from [mikefarah/yq](https://github.com/mikefarah/yq/releases/) github repo.
 
 ## Downloading Project from Git
 
@@ -17,105 +16,28 @@ git clone https://github.com/ccarney16/pterodactyl-docker pterodactyl;
 
 ## Create the Project
 
-This project allows users to create a customized version of docker-compose. This allows for easier deployment while maintaining updates. `bin/deploy` is the script that initializes the project, generating the `docker-compose.yml`
-and copies default project values to `conf.d`.
+This project comes with a deployment script, `bin/deploy`. This script allows a user to select from a few predefined configurations and profiles needed to run Pterodactyl. Running this script as-is will setup the default deployment, suitable for running the panel and daemon on the same machine. The following options are listed below:
 
-`bin/deploy`
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--panel` - Enables The Control Panel
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--daemon` - Enables the game daemon.
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--certbot` - Allows the use of Let's Encrypt Scripts
-
->Optional Parameters:
+> #### Config Options:
+> * **default** - This is the default configuration, provides what is required for the panel and daemon to operate, and comes with certbot to provide SSL options.
+> * **build** - Same as default, but has build parameters for the panel and daemon. This should only be used when building and testing containers.
+> * **daemon** - Only provides the daemon and certbot services. This should be used on machines that will connect to an already established panel and need certbot to work.
+> * **minimal** - This config strips services down to the bare essentials. Services like certbot are not needed here. Ports and certain volumes have also been removed. This option is provided for more advanced setups like reverse proxies.
 >
-> --daemon-dir [directory] - Changes the daemon's directory (default. /var/lib/pterodactyl)
-> 
-> --daemon-docker-socket [path] - path for the daemon to talk to docker (default. /var/run/docker.sock)
+> _Available configurations can be viewed by passing_ `--available-configs`_ to the deployment script, and applying them with_ `--config`_._
+
+> #### Profile Options:
+> * **daemon** - enables the daemon service.
+> * **letsencrypt** - enables certbot service.
+> * **panel** - enables panel and dependencies.
 >
-> --no-panel-db - Do not deploy with provided database services.
->
-> --build - Adds in build parameters within the project, allowing the manual building of the project.
+> _Profiles are a new feature in docker-compose, and is required to upgrade to the latest v2 version. Available profiles can be viewed by passing_ `--available-profiles`_. Not all configurations support every profile listed here, using_ `--config` _with_ `--available-profiles` _will show what profiles the config supports._
 
+## Configuring
 
-## Configure Panel
+Options and configuration files can be found in `conf.d`. `panel.env` and `mariadb.env` provide the ability to edit the environment for each respective service. Most of the configuration for the panel is ready out of the box, but check the options to make sure they are suitable for your deployment needs.
 
-Within `conf.d`, you can edit the following files listed below:
-
-### panel.env
-```
-##
-# Pterodactyl Container Variables
-#
-# DO NOT OVERWRITE WITH PTERODACTYL ".env" CONFIGURATIONS!
-# This configuration may look like it has pterodactyl
-# variables, and it does, however this config also contains
-# variables to initialize/setup the containers. If you are migrating
-# or planning to use /data/pterodactyl.conf for all your variables,
-# remove anything after "panel variables" stated.
-##
-
-##
-# Container Variables
-##
-
-SSL_CERT="/etc/certs/cert.pem"
-SSL_CERT_KEY="/etc/certs/cert.key"
-
-##
-# Panel Variables
-# These variables can be used within pterodactyl.conf (.env when symlinked 
-# into the docker webroot). These variables are also set via pterodactyl:env
-# and pterodactyl:mail.
-##
-APP_URL=http://localhost/ 
-APP_ENV=production
-APP_DEBUG=false # DO NOT ENABLE!!! This toggles the ability to enable debug messages on errors.
-APP_TIMEZONE=America/New_York
-APP_ENVIRONMENT_ONLY=true
-
-# Cache/Session Settings
-CACHE_DRIVER=redis
-SESSION_DRIVER=redis
-QUEUE_CONNECTION=redis
-
-# Redis Settings
-REDIS_HOST=redis
-REDIS_PORT=6379
-
-# MySQL Settings
-DB_HOST=mysql
-DB_PORT=3306
-DB_DATABASE=pterodactyl
-DB_USERNAME=ptero
-DB_PASSWORD=pterodbpass
-
-# Mail Settings
-MAIL_DRIVER=mail
-MAIL_HOST=mailtrap.io
-MAIL_PORT=2525
-MAIL_USERNAME=
-MAIL_PASSWORD=
-MAIL_ENCRYPTION=tls
-MAIL_FROM=no-reply@example.com
-```
-### mariadb.env
-```
-##
-# MySQL Settings
-#
-# These can be ignored if you are not using docker-compose.db.yml.
-# Please refer to https://hub.docker.com/_/mariadb for all database 
-# environment variables.
-##
-
-MYSQL_ROOT_PASSWORD=apassword
-MYSQL_DATABASE=pterodactyl
-MYSQL_USER=ptero
-MYSQL_PASSWORD=pterodbpass
-
-```
+Daemon configuration generated by the panel can be copied to `conf.d/daemon/config.yml`
 
 ## Starting
 
