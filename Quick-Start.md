@@ -24,7 +24,7 @@ This project comes with a deployment script, `bin/deploy`. This script allows a 
 > * **daemon** - Only provides the daemon and certbot services. This should be used on machines that will connect to an already established panel and need certbot to work.
 > * **minimal** - This config strips services down to the bare essentials. Services like certbot are not needed here. Ports and certain volumes have also been removed. This option is provided for more advanced setups like reverse proxies.
 >
-> _Available configurations can be viewed by passing_ `--available-configs`_ to the deployment script, and applying them with_ `--config`_._
+> _Available configurations can be viewed by passing_ `--available-configs` _to the deployment script, and applying them with_ `--config`_._
 
 > #### Profile Options:
 > * **daemon** - enables the daemon service.
